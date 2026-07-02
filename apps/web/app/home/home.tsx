@@ -1,5 +1,6 @@
 'use client'
 import { useLHSession } from '@components/Contexts/LHSessionContext'
+import { canManageOrgFromSession } from '@components/Hooks/useAdminStatus'
 import UserAvatar from '@components/Objects/UserAvatar'
 import { getAPIUrl, getUriWithOrg, getLEARNHOUSE_PLATFORM_URL_VAL } from '@services/config/config'
 import { apiFetch } from '@services/utils/ts/requests'
@@ -254,6 +255,9 @@ function HomeClient() {
 function OrgRow({ org, access_token }: { org: any; access_token: string }) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
+  const orgSession = useLHSession() as any
+  // Only org managers (admins/superadmins) see the billing / Manage-Upgrade entry.
+  const canManageOrg = canManageOrgFromSession(orgSession, org?.id)
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [confirmText, setConfirmText] = useState('')
   const [deleting, setDeleting] = useState(false)
@@ -329,12 +333,14 @@ function OrgRow({ org, access_token }: { org: any; access_token: string }) {
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-52" align="end">
-          <DropdownMenuItem asChild>
-            <Link href={`/billing?org=${org.slug}`} className="flex items-center space-x-2">
-              <CreditCard size={14} />
-              <span>{t('common.manage_upgrade', { defaultValue: 'Manage / Upgrade' })}</span>
-            </Link>
-          </DropdownMenuItem>
+          {canManageOrg && (
+            <DropdownMenuItem asChild>
+              <Link href={`/billing?org=${org.slug}`} className="flex items-center space-x-2">
+                <CreditCard size={14} />
+                <span>{t('common.manage_upgrade', { defaultValue: 'Manage / Upgrade' })}</span>
+              </Link>
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem asChild>
             <Link
               href={getUriWithOrg(org.slug, '/dash/org/settings/general')}

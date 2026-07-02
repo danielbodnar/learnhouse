@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 import { ArrowLeft } from 'lucide-react'
 import toast, { Toaster } from 'react-hot-toast'
 import { useLHSession } from '@components/Contexts/LHSessionContext'
+import { canManageOrgFromSession } from '@components/Hooks/useAdminStatus'
 import UserAvatar from '@components/Objects/UserAvatar'
 import { getAPIUrl } from '@services/config/config'
 import { getOrgLogoMediaDirectory } from '@services/media/media'
@@ -145,6 +146,9 @@ function BillingClient() {
   const currentPlanId = resolvePlanIdFromOrg(org)
   const isOrgActive = resolveOrgActive(org)
   const hasExistingSub = !!subscription
+  // Billing is org-management: only admins/superadmins may view/manage it, even
+  // via a direct link (the menu entries are already hidden for non-admins).
+  const canManage = canManageOrgFromSession(session, org?.id)
 
   // Don't spin forever if the orgs request failed — surface an error instead.
   const showLoader = isLoading || (isAuthenticated && !orgsError && (orgsLoading || !org))
@@ -218,6 +222,25 @@ function BillingClient() {
                 >
                   {t('common.retry', { defaultValue: 'Retry' })}
                 </button>
+              </div>
+            ) : org && !canManage ? (
+              <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-center">
+                <p className="text-amber-800 font-semibold">
+                  {t('billing.no_permission', {
+                    defaultValue: "You don't have permission to manage billing for this organization.",
+                  })}
+                </p>
+                <p className="mt-1 text-sm text-amber-700/80">
+                  {t('billing.no_permission_hint', {
+                    defaultValue: 'Only an organization admin can view or change the plan.',
+                  })}
+                </p>
+                <Link
+                  href="/home"
+                  className="mt-4 inline-flex items-center rounded-full bg-gray-900 px-4 py-1.5 text-sm font-bold text-white hover:bg-gray-800"
+                >
+                  {t('common.home', { defaultValue: 'Home' })}
+                </Link>
               </div>
             ) : org ? (
               view === 'plan' ? (

@@ -77,6 +77,7 @@ import { getAssignmentsFromACourse } from '@services/courses/assignments'
 import { getDeploymentMode } from '@services/config/config'
 import PlanBadge from '@components/Dashboard/Shared/PlanRestricted/PlanBadge'
 import { usePlan } from '@components/Hooks/usePlan'
+import useAdminStatus from '@components/Hooks/useAdminStatus'
 import { useLHAnalytics, AnalyticsEvent } from '@services/analytics'
 import OnboardingSidebarBox from '@components/Dashboard/Onboarding/OnboardingSidebarBox'
 import { useOnboarding } from '@components/Hooks/useOnboarding'
@@ -188,6 +189,9 @@ function DashLeftMenu() {
 
   const plan = usePlan()
   const mode = getDeploymentMode()
+  // Only org managers (admins/superadmins) see billing surfaces — non-admins
+  // shouldn't manage the plan/subscription.
+  const { canManageOrg } = useAdminStatus()
 
   if (!org || !session) return null
   const planLabel =
@@ -657,12 +661,14 @@ function DashLeftMenu() {
                       <span className="flex items-center">{t('dashboard.organization.settings.tabs.sso')}<PlanBadge currentPlan={plan} requiredPlan="enterprise" variant="dark" /></span>
                     </Link>
                   </HoverMenuItem>
-                  <HoverMenuItem asChild>
-                    <Link href="/dash/org/settings/usage" className="flex items-center gap-2 px-3 py-2 text-sm text-white/70 hover:text-white hover:bg-white/[0.08] cursor-pointer transition-colors">
-                      <ChartBar size={16} weight="fill" />
-                      <span>{t('dashboard.organization.settings.tabs.usage') || 'Usage'}</span>
-                    </Link>
-                  </HoverMenuItem>
+                  {canManageOrg && (
+                    <HoverMenuItem asChild>
+                      <Link href="/dash/org/settings/usage" className="flex items-center gap-2 px-3 py-2 text-sm text-white/70 hover:text-white hover:bg-white/[0.08] cursor-pointer transition-colors">
+                        <ChartBar size={16} weight="fill" />
+                        <span>{t('dashboard.organization.settings.tabs.usage') || 'Usage'}</span>
+                      </Link>
+                    </HoverMenuItem>
+                  )}
                   <HoverMenuItem asChild>
                     <Link href="/dash/org/settings/other" className="flex items-center gap-2 px-3 py-2 text-sm text-white/70 hover:text-white hover:bg-white/[0.08] cursor-pointer transition-colors">
                       <Wrench size={16} weight="fill" />
@@ -854,7 +860,7 @@ function DashLeftMenu() {
           Sits in the sidebar's empty space; multi-org / SaaS, free plan only.
           Twinkling stars on top; on hover it reveals the premium features the
           org is missing, the gold glow swells and the button sweeps a shimmer. */}
-      {multiOrg && plan === 'free' && !isCollapsed && (
+      {multiOrg && plan === 'free' && !isCollapsed && canManageOrg && (
         <motion.div
           className="relative overflow-hidden shrink-0 px-4 pt-6 pb-4"
           onHoverStart={() => setUpgradeHovered(true)}
@@ -1116,12 +1122,14 @@ function DashLeftMenu() {
                       <span>{t('common.home', { defaultValue: 'Home' })}</span>
                     </a>
                   </HoverMenuItem>
-                  <HoverMenuItem asChild>
-                    <a href={getMainDomainUri(`/billing?org=${org?.slug ?? ''}`)} className="flex items-center gap-2 px-3 py-2 text-sm text-white/70 hover:text-white hover:bg-white/[0.08] cursor-pointer transition-colors">
-                      <CurrencyCircleDollar size={16} weight="fill" />
-                      <span>{t('common.billing', { defaultValue: 'Billing' })}</span>
-                    </a>
-                  </HoverMenuItem>
+                  {canManageOrg && (
+                    <HoverMenuItem asChild>
+                      <a href={getMainDomainUri(`/billing?org=${org?.slug ?? ''}`)} className="flex items-center gap-2 px-3 py-2 text-sm text-white/70 hover:text-white hover:bg-white/[0.08] cursor-pointer transition-colors">
+                        <CurrencyCircleDollar size={16} weight="fill" />
+                        <span>{t('common.billing', { defaultValue: 'Billing' })}</span>
+                      </a>
+                    </HoverMenuItem>
+                  )}
                   {myOrgs.length > 0 && <HoverMenuSeparator />}
                   {myOrgs.map((o: any) => (
                     <HoverMenuItem key={o.id} asChild>
