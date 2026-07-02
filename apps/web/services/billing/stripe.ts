@@ -186,8 +186,11 @@ export async function createCheckoutSession(
   // The `checkout=cancelled` marker lets the landing page fire a
   // `checkout_canceled` analytics event (closing the checkout_initiated loop).
   const cancelUrl = orgSlug
-    ? `${APP_URL}/dashboard/${orgSlug}/plan?checkout=cancelled`
-    : `${APP_URL}/dashboard/new?checkout=cancelled`;
+    ? `${APP_URL}/billing?org=${orgSlug}&checkout=cancelled`
+    : `${APP_URL}/new?checkout=cancelled`;
+  const successUrl = orgSlug
+    ? `${APP_URL}/billing?org=${orgSlug}&checkout=success&session_id={CHECKOUT_SESSION_ID}`
+    : `${APP_URL}/home?checkout=success&session_id={CHECKOUT_SESSION_ID}`;
 
   const session = await stripe.checkout.sessions.create({
     customer: customerId,
@@ -197,7 +200,7 @@ export async function createCheckoutSession(
     subscription_data: {
       metadata: { org_id: orgId, plan, billing, ...(orgSlug ? { org_slug: orgSlug } : {}) },
     },
-    success_url: `${APP_URL}/dashboard?session_id={CHECKOUT_SESSION_ID}`,
+    success_url: successUrl,
     cancel_url:  cancelUrl,
   });
 
@@ -212,7 +215,7 @@ export async function getCustomerPortal(email: string) {
 
   const session = await stripe.billingPortal.sessions.create({
     customer: customerId,
-    return_url: `${appUrl()}/dashboard`,
+    return_url: `${appUrl()}/subscriptions`,
   });
   return session.url;
 }
@@ -461,7 +464,10 @@ export async function createPackCheckoutSession(
   const customerId = existingCustomerId ?? (await stripe.customers.create({ email })).id;
 
   const APP_URL = appUrl();
-  const returnPath = orgSlug ? `/dashboard/${orgSlug}/plan` : '/dashboard';
+  // Return to the org's billing page (which already carries `?org=`), or the
+  // hub org list when there's no org context. `sep` picks ?/& accordingly.
+  const returnBase = orgSlug ? `${APP_URL}/billing?org=${orgSlug}` : `${APP_URL}/organizations`;
+  const sep = returnBase.includes("?") ? "&" : "?";
   const session = await stripe.checkout.sessions.create({
     payment_method_types: ["card"],
     customer: customerId,
@@ -471,8 +477,8 @@ export async function createPackCheckoutSession(
     subscription_data: {
       metadata: { org_id: orgId, pack_id: packId, type: "pack", ...(orgSlug ? { org_slug: orgSlug } : {}) },
     },
-    success_url: `${APP_URL}${returnPath}?pack_purchased=${packId}&session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url:  `${APP_URL}${returnPath}?checkout=cancelled&pack=${packId}`,
+    success_url: `${returnBase}${sep}pack_purchased=${packId}&session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url:  `${returnBase}${sep}checkout=cancelled&pack=${packId}`,
   });
 
   return { id: session.id, url: session.url };

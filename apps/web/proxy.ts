@@ -259,6 +259,33 @@ export default async function proxy(req: NextRequest) {
   }
 
   // -------------------------------------------------------------------------
+  // 1b. Legacy /dashboard/* → hub redirects
+  //
+  //    The old platform (learnhouse.app) used /dashboard/{slug}/plan, /dashboard/
+  //    new, /dashboard/account, etc. Those paths do NOT exist on .io and would
+  //    404. Old bookmarks, emails, and — critically — URLs Stripe has already
+  //    stored on live checkout sessions can still point here, so permanently map
+  //    them onto the hub instead of dead-ending. SaaS/multi only.
+  // -------------------------------------------------------------------------
+  if (instance.tenancy === 'multi' && pathname.startsWith('/dashboard')) {
+    let dest = '/home'
+    const planMatch = pathname.match(/^\/dashboard\/([^/]+)\/plan\/?$/)
+    if (planMatch && planMatch[1] !== 'new') {
+      dest = `/billing?org=${planMatch[1]}`
+    } else if (pathname === '/dashboard/new' || pathname.startsWith('/dashboard/new/')) {
+      dest = '/new'
+    } else if (pathname === '/dashboard/subscriptions') {
+      dest = '/subscriptions'
+    } else if (pathname === '/dashboard/account' || pathname.startsWith('/dashboard/account/')) {
+      dest = '/account'
+    }
+    // Preserve query markers (checkout=cancelled, session_id, …). /billing?org=
+    // already carries a query, so merge with & in that case.
+    const extraQuery = search ? (dest.includes('?') ? `&${search.slice(1)}` : search) : ''
+    return NextResponse.redirect(new URL(`${dest}${extraQuery}`, req.url), 308)
+  }
+
+  // -------------------------------------------------------------------------
   // 2. Standard out-of-org paths (root hub)
   //
   //    These render at the apex/root and must NEVER fall into the tenant

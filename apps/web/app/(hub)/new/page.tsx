@@ -467,11 +467,11 @@ function TestHint({ t }: { t: any }) {
       <div className="text-[12px] leading-relaxed text-amber-800">
         <span className="font-semibold">{t('hub_new.createOrg.testHint.title', { defaultValue: 'Looking to test?' })}</span>{' '}
         <span className="text-amber-700">
-          {t('hub_new.createOrg.testHint.body', { defaultValue: 'Head to the' })}{' '}
-          <a href="/developers" className="font-semibold underline underline-offset-2 hover:text-amber-900">
-            {t('hub_new.createOrg.testHint.link', { defaultValue: 'Developers page' })}
-          </a>{' '}
-          {t('hub_new.createOrg.testHint.suffix', { defaultValue: 'to try LearnHouse instead.' })}
+          {t('hub_new.createOrg.testHint.body', { defaultValue: 'Try a' })}{' '}
+          <span className="font-semibold">
+            {t('hub_new.createOrg.testHint.link', { defaultValue: 'different name' })}
+          </span>{' '}
+          {t('hub_new.createOrg.testHint.suffix', { defaultValue: 'for your organization.' })}
         </span>
       </div>
     </div>

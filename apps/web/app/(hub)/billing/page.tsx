@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft } from 'lucide-react'
-import { Toaster } from 'react-hot-toast'
+import toast, { Toaster } from 'react-hot-toast'
 import { useLHSession } from '@components/Contexts/LHSessionContext'
 import UserAvatar from '@components/Objects/UserAvatar'
 import { getAPIUrl } from '@services/config/config'
@@ -116,6 +116,31 @@ function BillingClient() {
     queryClient.invalidateQueries({ queryKey: ['billing', 'packs', orgId] })
     queryClient.invalidateQueries({ queryKey: ['orgs', 'user'] })
   }
+
+  // React to Stripe's post-checkout redirect (success_url / cancel_url land here
+  // with ?checkout=success|cancelled, ?session_id, ?pack_purchased). Refresh the
+  // plan/usage so the new plan shows immediately, acknowledge it, then strip the
+  // params so a reload doesn't re-fire.
+  const checkoutParam = searchParams?.get('checkout')
+  const packPurchased = searchParams?.get('pack_purchased')
+  useEffect(() => {
+    if (!orgId || (!checkoutParam && !packPurchased)) return
+    if (checkoutParam === 'success' || packPurchased) {
+      queryClient.invalidateQueries({ queryKey: ['billing'] })
+      queryClient.invalidateQueries({ queryKey: ['orgs', 'user'] })
+      toast.success(
+        packPurchased
+          ? t('billing.pack_purchased', { defaultValue: 'Add-on purchased — your limits are updated.' })
+          : t('billing.checkout_success', { defaultValue: 'Subscription updated — welcome to your new plan!' }),
+      )
+    } else if (checkoutParam === 'cancelled') {
+      toast(t('billing.checkout_cancelled', { defaultValue: 'Checkout cancelled — no changes were made.' }))
+    }
+    const sp = new URLSearchParams(Array.from(searchParams?.entries() ?? []))
+    ;['checkout', 'session_id', 'pack_purchased', 'pack'].forEach((k) => sp.delete(k))
+    const qs = sp.toString()
+    router.replace(qs ? `/billing?${qs}` : '/billing')
+  }, [orgId, checkoutParam, packPurchased, queryClient, router, searchParams, t])
 
   const currentPlanId = resolvePlanIdFromOrg(org)
   const isOrgActive = resolveOrgActive(org)
