@@ -254,12 +254,12 @@ const LoginClient = (props: LoginClientProps) => {
         {/* Error Top Bar */}
         {showErrorModal && (
           <div className={`
-            w-full px-4 py-3 flex items-center justify-between gap-3 animate-in slide-in-from-top duration-200
-            ${errorType === 'EMAIL_NOT_VERIFIED' && !verificationResent ? 'bg-amber-500 text-white' : ''}
-            ${verificationResent ? 'bg-green-500 text-white' : ''}
-            ${errorType === 'ACCOUNT_LOCKED' ? 'bg-red-500 text-white' : ''}
-            ${errorType === 'RATE_LIMITED' ? 'bg-orange-500 text-white' : ''}
-            ${error && !verificationResent && errorType !== 'EMAIL_NOT_VERIFIED' && errorType !== 'ACCOUNT_LOCKED' && errorType !== 'RATE_LIMITED' ? 'bg-red-500 text-white' : ''}
+            mx-6 md:mx-12 lg:mx-20 mt-6 rounded-xl border px-4 py-3 flex items-center justify-between gap-3 animate-in slide-in-from-top duration-200
+            ${errorType === 'EMAIL_NOT_VERIFIED' && !verificationResent ? 'bg-amber-50 text-amber-700 border-amber-100' : ''}
+            ${verificationResent ? 'bg-green-50 text-green-700 border-green-100' : ''}
+            ${errorType === 'ACCOUNT_LOCKED' ? 'bg-red-50 text-red-700 border-red-100' : ''}
+            ${errorType === 'RATE_LIMITED' ? 'bg-orange-50 text-orange-700 border-orange-100' : ''}
+            ${error && !verificationResent && errorType !== 'EMAIL_NOT_VERIFIED' && errorType !== 'ACCOUNT_LOCKED' && errorType !== 'RATE_LIMITED' ? 'bg-red-50 text-red-700 border-red-100' : ''}
           `}>
             <div className="flex items-center gap-3 flex-1 min-w-0">
               {errorType === 'EMAIL_NOT_VERIFIED' && !verificationResent && <Mail size={18} className="shrink-0" />}
@@ -308,7 +308,7 @@ const LoginClient = (props: LoginClientProps) => {
                 setShowErrorModal(false)
                 if (verificationResent) setVerificationResent(false)
               }}
-              className="p-1 hover:bg-white/20 rounded transition-colors shrink-0"
+              className="p-1 rounded-lg hover:bg-black/5 transition-colors shrink-0 opacity-60 hover:opacity-100"
             >
               <X size={18} />
             </button>

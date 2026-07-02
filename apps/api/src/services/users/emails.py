@@ -156,7 +156,7 @@ def send_password_reset_email_platform(
     safe_code = html.escape(generated_reset_code)
     safe_email = quote(str(email), safe='')
     safe_code_param = quote(generated_reset_code, safe='')
-    reset_url = f"{base_url}/reset-password?email={safe_email}&amp;resetCode={safe_code_param}"
+    reset_url = f"{base_url}/reset?email={safe_email}&amp;resetCode={safe_code_param}"
 
     heading = t(lang, "password_reset.heading")
     body_text = t(lang, "password_reset.body", username=safe_username)

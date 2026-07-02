@@ -78,8 +78,8 @@ function VerifyEmailClient({ org }: VerifyEmailClientProps) {
                 {/* Message Top Bar */}
                 {showMessage && !isVerifying && (error || success) && (
                     <div className={`
-                        w-full px-4 py-3 flex items-center justify-between gap-3 animate-in slide-in-from-top duration-200
-                        ${error ? 'bg-red-500 text-white' : 'bg-green-500 text-white'}
+                        mx-6 md:mx-12 lg:mx-20 mt-6 rounded-xl border px-4 py-3 flex items-center justify-between gap-3 animate-in slide-in-from-top duration-200
+                        ${error ? 'bg-red-50 text-red-700 border-red-100' : 'bg-green-50 text-green-700 border-green-100'}
                     `}>
                         <div className="flex items-center gap-3 flex-1 min-w-0">
                             {error ? <AlertTriangle size={18} className="shrink-0" /> : <CheckCircle size={18} className="shrink-0" />}
@@ -96,7 +96,7 @@ function VerifyEmailClient({ org }: VerifyEmailClientProps) {
                         </div>
                         <button
                             onClick={() => setShowMessage(false)}
-                            className="p-1 hover:bg-white/20 rounded transition-colors shrink-0"
+                            className="p-1 rounded-lg hover:bg-black/5 transition-colors shrink-0 opacity-60 hover:opacity-100"
                         >
                             <X size={18} />
                         </button>

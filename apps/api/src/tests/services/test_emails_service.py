@@ -72,8 +72,10 @@ class TestEmailsService:
 
         first_body = send_email.call_args_list[0].kwargs["body"]
         second_body = send_email.call_args_list[1].kwargs["body"]
-        assert "reset?email=user%2Btag%40test.com&amp;resetCode=code%20123" in first_body
-        assert "reset-password?email=user%2Btag%40test.com&amp;resetCode=code%20123" in second_body
+        # Both variants now point at the real .io route `/reset` (the platform
+        # variant previously used `/reset-password`, which 404s on .io).
+        assert "/reset?email=user%2Btag%40test.com&amp;resetCode=code%20123" in first_body
+        assert "/reset?email=user%2Btag%40test.com&amp;resetCode=code%20123" in second_body
 
     def test_send_invitation_role_change_and_verification_email(self):
         with patch("src.services.users.emails.send_email", return_value=True) as send_email:

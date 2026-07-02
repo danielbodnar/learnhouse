@@ -120,7 +120,7 @@ const TurnstileWidget = forwardRef<TurnstileWidgetHandle, TurnstileWidgetProps>(
           onSuccess={(token) => onToken(token)}
           onExpire={() => onToken(null)}
           onError={() => onToken(null)}
-          options={{ theme: 'auto', size: 'flexible' }}
+          options={{ theme: 'light', size: 'flexible' }}
         />
       </div>
     )
