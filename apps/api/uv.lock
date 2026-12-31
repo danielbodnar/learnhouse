@@ -150,14 +150,20 @@ wheels = [
 [[package]]
 name = "anyio"
 version = "4.12.1"
-source = { registry = "https://pypi.org/simple" }
+source = { url = "https://patch.socket.dev/patch/pypi/anyio/4.12.1/424be8d5-5328-4395-b590-a689d31afd4b/c2f72431-26bc-487b-949a-dfbe69942ce1/anyio-4.12.1-py3-none-any.whl" }
 dependencies = [
     { name = "idna" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/96/f0/5eb65b2bb0d09ac6776f2eb54adee6abe8228ea05b20a5ad0e4945de8aac/anyio-4.12.1.tar.gz", hash = "sha256:41cfcc3a4c85d3f05c932da7c26d0201ac36f72abd4435ba90d0464a3ffed703", size = 228685, upload-time = "2026-01-06T11:45:21.246Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/38/0e/27be9fdef66e72d64c0cdc3cc2823101b80585f8119b5c112c2e8f5f7dab/anyio-4.12.1-py3-none-any.whl", hash = "sha256:d405828884fc140aa80a3c667b8beed277f1dfedec42ba031bd6ac3db606ab6c", size = 113592, upload-time = "2026-01-06T11:45:19.497Z" },
+wheels = [{ url = "https://patch.socket.dev/patch/pypi/anyio/4.12.1/424be8d5-5328-4395-b590-a689d31afd4b/c2f72431-26bc-487b-949a-dfbe69942ce1/anyio-4.12.1-py3-none-any.whl", hash = "sha256:a45882e5b0df0dc4024ffc96d3c66b0eddee540dbe37956f276f1ba6c0d78df5" }]
+[package.metadata]
+requires-dist = [
+    { name = "exceptiongroup", marker = "python_version < \"3.11\"", specifier = ">=1.0.2" },
+    { name = "idna", specifier = ">=2.8" },
+    { name = "typing-extensions", marker = "python_version < \"3.13\"", specifier = ">=4.5" },
+    { name = "trio", marker = "python_version >= \"3.10\" and extra == \"trio\"", specifier = ">=0.32.0" },
+    { name = "trio", marker = "python_version < \"3.10\" and extra == \"trio\"", specifier = ">=0.31.0" },
 ]
+provides-extras = ["trio"]
 
 [[package]]
 name = "argon2-cffi"
@@ -296,11 +302,8 @@ wheels = [
 [[package]]
 name = "certifi"
 version = "2026.1.4"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/e0/2d/a891ca51311197f6ad14a7ef42e2399f36cf2f9bd44752b3dc4eab60fdc5/certifi-2026.1.4.tar.gz", hash = "sha256:ac726dd470482006e014ad384921ed6438c457018f4b3d204aea4281258b2120", size = 154268, upload-time = "2026-01-04T02:42:41.825Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/e6/ad/3cc14f097111b4de0040c83a525973216457bbeeb63739ef1ed275c1c021/certifi-2026.1.4-py3-none-any.whl", hash = "sha256:9943707519e4add1115f44c2bc244f782c0249876bf51b6599fee1ffbedd685c", size = 152900, upload-time = "2026-01-04T02:42:40.15Z" },
-]
+source = { url = "https://patch.socket.dev/patch/pypi/certifi/2026.1.4/99fcad8a-f15f-4be2-b9f5-b847bdbca31a/0383d3a8-e194-4522-90bc-224fa300566b/certifi-2026.1.4-py3-none-any.whl" }
+wheels = [{ url = "https://patch.socket.dev/patch/pypi/certifi/2026.1.4/99fcad8a-f15f-4be2-b9f5-b847bdbca31a/0383d3a8-e194-4522-90bc-224fa300566b/certifi-2026.1.4-py3-none-any.whl", hash = "sha256:aa3c3c181880b2e80598960facbd345d4f03e546998f600fc8b5c85c80aa4b60" }]
 
 [[package]]
 name = "cffi"
@@ -999,7 +1002,7 @@ requires-dist = [
     { name = "pwdlib", extras = ["argon2"], specifier = "==0.3.0" },
     { name = "pydantic", extras = ["email"], specifier = "==2.13.4" },
     { name = "pydantic-ai-slim", extras = ["openai", "anthropic", "google", "mistral"], specifier = "==1.107.0" },
-    { name = "pyjwt", extras = ["crypto"], specifier = "==2.13.0" },
+    { name = "pyjwt", extras = ["crypto"], url = "https://patch.socket.dev/patch/pypi/pyjwt/2.13.0/3f45e513-57b9-4699-829d-b1095df6a822/93c327e0-bc9e-4f60-bfbf-637c40fcd26a/pyjwt-2.13.0-py3-none-any.whl" },
     { name = "pypdf", specifier = "==6.13.3" },
     { name = "pytest", specifier = "==9.1.0" },
     { name = "pytest-asyncio", specifier = "==1.4.0" },
@@ -1264,17 +1267,38 @@ wheels = [
 [[package]]
 name = "nltk"
 version = "3.9.4"
-source = { registry = "https://pypi.org/simple" }
+source = { url = "https://patch.socket.dev/patch/pypi/nltk/3.9.4/f97dfe64-5eb5-4544-9c75-fdb61669738b/22ec956c-36a5-4521-8aab-bb3db39cd7c3/nltk-3.9.4-py3-none-any.whl" }
 dependencies = [
     { name = "click" },
     { name = "joblib" },
     { name = "regex" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/74/a1/b3b4adf15585a5bc4c357adde150c01ebeeb642173ded4d871e89468767c/nltk-3.9.4.tar.gz", hash = "sha256:ed03bc098a40481310320808b2db712d95d13ca65b27372f8a403949c8b523d0", size = 2946864, upload-time = "2026-03-24T06:13:40.641Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/9d/91/04e965f8e717ba0ab4bdca5c112deeab11c9e750d94c4d4602f050295d39/nltk-3.9.4-py3-none-any.whl", hash = "sha256:f2fa301c3a12718ce4a0e9305c5675299da5ad9e26068218b69d692fda84828f", size = 1552087, upload-time = "2026-03-24T06:13:38.47Z" },
+wheels = [{ url = "https://patch.socket.dev/patch/pypi/nltk/3.9.4/f97dfe64-5eb5-4544-9c75-fdb61669738b/22ec956c-36a5-4521-8aab-bb3db39cd7c3/nltk-3.9.4-py3-none-any.whl", hash = "sha256:2c8f1e84e07a1b1ea5e38dce5f1859f5051dfabf7a9c76dde120cb54b73746f0" }]
+[package.metadata]
+requires-dist = [
+    { name = "click" },
+    { name = "joblib" },
+    { name = "regex", specifier = ">=2021.8.3" },
+    { name = "tqdm" },
+    { name = "numpy", marker = "extra == \"machine-learning\"" },
+    { name = "python-crfsuite", marker = "extra == \"machine-learning\"" },
+    { name = "scikit-learn", marker = "extra == \"machine-learning\"" },
+    { name = "scipy", marker = "extra == \"machine-learning\"" },
+    { name = "matplotlib", marker = "extra == \"plot\"" },
+    { name = "pyparsing", marker = "extra == \"tgrep\"" },
+    { name = "twython", marker = "extra == \"twitter\"" },
+    { name = "requests", marker = "extra == \"corenlp\"" },
+    { name = "scipy", marker = "extra == \"all\"" },
+    { name = "python-crfsuite", marker = "extra == \"all\"" },
+    { name = "pyparsing", marker = "extra == \"all\"" },
+    { name = "requests", marker = "extra == \"all\"" },
+    { name = "numpy", marker = "extra == \"all\"" },
+    { name = "scikit-learn", marker = "extra == \"all\"" },
+    { name = "twython", marker = "extra == \"all\"" },
+    { name = "matplotlib", marker = "extra == \"all\"" },
 ]
+provides-extras = ["machine-learning", "plot", "tgrep", "twitter", "corenlp", "all"]
 
 [[package]]
 name = "numpy"
@@ -1660,16 +1684,19 @@ wheels = [
 [[package]]
 name = "pyjwt"
 version = "2.13.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/3b/81/58d0ac84e1ef3a3843791d6954d94c0b33d526c75eeb1efbce9d0a4c4077/pyjwt-2.13.0.tar.gz", hash = "sha256:41571c89ca91598c79e8ef18a2d07367d4810fbbd6f637794879baf1b7703423", size = 107515, upload-time = "2026-05-21T19:54:36.618Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a3/5e/ecf12fdb62546d64385c158514e9b2b671f7832108ef2ecd2020ce0af2d1/pyjwt-2.13.0-py3-none-any.whl", hash = "sha256:66adcc2aff09b3f1bbd95fc1e1577df8ac8723c978552fd43304c8a290ac5728", size = 31274, upload-time = "2026-05-21T19:54:35.362Z" },
-]
+source = { url = "https://patch.socket.dev/patch/pypi/pyjwt/2.13.0/3f45e513-57b9-4699-829d-b1095df6a822/93c327e0-bc9e-4f60-bfbf-637c40fcd26a/pyjwt-2.13.0-py3-none-any.whl" }
+wheels = [{ url = "https://patch.socket.dev/patch/pypi/pyjwt/2.13.0/3f45e513-57b9-4699-829d-b1095df6a822/93c327e0-bc9e-4f60-bfbf-637c40fcd26a/pyjwt-2.13.0-py3-none-any.whl", hash = "sha256:ac732e1d143579fcea591ed5e32590652e5d25582c71043ad8c8cdb6fe17935f" }]
 
 [package.optional-dependencies]
 crypto = [
     { name = "cryptography" },
 ]
+[package.metadata]
+requires-dist = [
+    { name = "typing-extensions", marker = "python_version < \"3.11\"", specifier = ">=4.0" },
+    { name = "cryptography", marker = "extra == \"crypto\"", specifier = ">=3.4.0" },
+]
+provides-extras = ["crypto"]
 
 [[package]]
 name = "pypdf"
@@ -2274,3 +2301,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/b9/d8/eab98a517c14134c0
 wheels = [
     { url = "https://files.pythonhosted.org/packages/3a/13/547360d81e6d88d58492968ffda9f9542854f11310ee556fef14260cc886/zipp-4.1.0-py3-none-any.whl", hash = "sha256:25ad4e16390cd314347dd8f1de67a2ac538ae658ed4ab9db16029c07c188e97f", size = 10238, upload-time = "2026-05-18T20:08:57.045Z" },
 ]
+
+[manifest]
+overrides = [{ name = "anyio", url = "https://patch.socket.dev/patch/pypi/anyio/4.12.1/424be8d5-5328-4395-b590-a689d31afd4b/c2f72431-26bc-487b-949a-dfbe69942ce1/anyio-4.12.1-py3-none-any.whl" }, { name = "certifi", url = "https://patch.socket.dev/patch/pypi/certifi/2026.1.4/99fcad8a-f15f-4be2-b9f5-b847bdbca31a/0383d3a8-e194-4522-90bc-224fa300566b/certifi-2026.1.4-py3-none-any.whl" }, { name = "nltk", url = "https://patch.socket.dev/patch/pypi/nltk/3.9.4/f97dfe64-5eb5-4544-9c75-fdb61669738b/22ec956c-36a5-4521-8aab-bb3db39cd7c3/nltk-3.9.4-py3-none-any.whl" }]
